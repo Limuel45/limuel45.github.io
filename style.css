@@ -1,0 +1,73 @@
+:root{
+  --bg:#f1f6f2; --surface:#ffffff; --ink:#14291f; --muted:#4d6458;
+  --brand:#1f6b4a; --accent:#c9822b; --line:#d3e0d7; --radius:10px;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a14; --surface:#16251c; --ink:#e6f0e9; --muted:#9db3a5;
+  --brand:#5fcf9a; --accent:#e5a24f; --line:#27382e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.15;margin:0 0 .6em}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section,footer{max-width:68rem;margin:0 auto;padding:4rem 1.25rem}
+h2{font-size:1.9rem;font-weight:800}
+p{max-width:62ch}
+
+.site-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:.8rem 1.25rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none;color:var(--ink);margin:0}
+nav{display:none;flex-direction:column;width:100%;gap:.25rem;padding-top:.6rem}
+nav.open{display:flex}
+nav a{color:var(--ink);text-decoration:none;padding:.4rem 0}
+nav a:hover{color:var(--brand)}
+button{font:inherit;cursor:pointer}
+.menu-btn,.theme-btn,.chip{background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem}
+.theme-btn{align-self:flex-start;margin-top:.4rem}
+
+.hero{display:grid;gap:2rem;align-items:center;padding-top:4rem}
+.hero h1{font-size:clamp(2.2rem,7vw,3.9rem);font-weight:800;letter-spacing:-.02em}
+.eyebrow{font-weight:500;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin:0 0 .6rem}
+.portrait{position:relative;margin:0;width:min(230px,65%);aspect-ratio:4/5;justify-self:start;display:grid;place-items:center;background:var(--surface);border:2px solid var(--brand);border-radius:999px 999px var(--radius) var(--radius);overflow:hidden;box-shadow:10px 10px 0 var(--line)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.sprout{width:55%;color:var(--brand)}
+.facts{display:grid;gap:.75rem;padding-top:0;padding-bottom:0}
+.facts div{border-left:4px solid var(--accent);padding:.2rem 1rem;display:flex;flex-direction:column}
+.facts strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem}
+.facts span{color:var(--muted);font-size:.9rem}
+.card{position:relative}
+.card::before{content:attr(data-cat);position:absolute;top:1.8rem;left:1.8rem;z-index:1;background:var(--accent);color:#14291f;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;padding:.1rem .6rem;border-radius:999px}
+.links{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{background:var(--brand);color:var(--bg);text-decoration:none;padding:.6rem 1.2rem;border-radius:var(--radius);font-weight:500}
+.btn.ghost{background:none;color:var(--brand);border:2px solid var(--brand)}
+
+.skills,.cards{display:grid;gap:1rem}
+.skills{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.skills article,.card,.showcase{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
+.skills h3,.card h3,.showcase h3{font-size:1.15rem;margin-bottom:.5rem}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.skills li,.tags li{border:1px solid var(--line);border-radius:999px;padding:.1rem .7rem;font-size:.9rem;color:var(--muted)}
+
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.chip.active{background:var(--brand);color:var(--bg);border-color:var(--brand)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:.8rem;background:var(--line)}
+.card.hidden{display:none}
+.card-links{display:flex;gap:1rem;margin:.9rem 0 0;font-weight:500}
+.showcase{margin-bottom:1rem}
+
+footer{border-top:1px solid var(--line)}
+footer .links a{margin-right:1rem}
+.copy{color:var(--muted);font-size:.9rem;margin-top:2rem}
+
+@media (min-width:48rem){
+  .menu-btn{display:none}
+  nav{display:flex;flex-direction:row;width:auto;align-items:center;gap:1.4rem;padding:0}
+  .theme-btn{margin:0}
+  .hero{grid-template-columns:1fr auto}
+  .portrait{justify-self:end}
+  .facts{grid-template-columns:repeat(3,1fr)}
+
+}
+@media (min-width:48rem){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
